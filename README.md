@@ -8,3 +8,7 @@ AI was used to assist with the creation of this patch.
 The patch file `MM-SystemHeat.cfg` replaces `StationScienceModule` with `ModuleSystemheatConverter` on several of the StationScience parts. When experiments run and Eurekas start being generated, they look for the `StationScienceModule` on the vessel, which no longer exists and the warning is spammed. The rename also dropped StationScience's skill check, home planet check and light handling.
 
 The new config `StationScienceSystemHeat.cfg` runs after the StationScience patches and restores the original `StationScienceModule` to prevent the message spam. It then adds `ModuleStationScienceSystemHeat` which reports the labs' heat to System Heat.
+
+As with System Heat's own converters:
+- Lab output depends on the coolant loop temperature. It climbs to 100% at 320 K, then drops to 0% at 354 K. The current efficiency is shown in the part's right-click menu.
+- Labs only produce heat while they are actually working, not while stalled (out of power, or nowhere to store the output).
