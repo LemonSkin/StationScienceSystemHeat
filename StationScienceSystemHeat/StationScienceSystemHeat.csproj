@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <KSPDIR>C:\Program Files (x86)\Steam\steamapps\common\Kerbal Space Program</KSPDIR>
+    <Managed>$(KSPDIR)/KSP_x64_Data/Managed</Managed>
+    <OutputPath>../</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp" HintPath="$(Managed)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(Managed)/UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(Managed)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="SystemHeat" HintPath="$(KSPDIR)/GameData/SystemHeat/Plugin/SystemHeat.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="Package" AfterTargets="Build">
+    <PropertyGroup>
+      <ModName>StationScienceSystemHeat</ModName>
+      <Stage>$(MSBuildProjectDirectory)\obj\package</Stage>
+      <Archive>$(MSBuildProjectDirectory)\..\$(ModName).7z</Archive>
+    </PropertyGroup>
+
+    <RemoveDir Directories="$(Stage)" />
+    <Delete Files="$(Archive)" />
+    <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)\..\$(ModName).cfg"
+          DestinationFolder="$(Stage)\GameData\$(ModName)" />
+    <Exec Command="&quot;$(ProgramFiles)\7-Zip\7z.exe&quot; a &quot;$(Archive)&quot; GameData"
+          WorkingDirectory="$(Stage)" />
+    <!-- <RemoveDir Directories="$(Stage)" /> -->
+  </Target>
+</Project>
