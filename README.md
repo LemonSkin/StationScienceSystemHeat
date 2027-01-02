@@ -12,3 +12,5 @@ The new config `StationScienceSystemHeat.cfg` runs after the StationScience patc
 As with System Heat's own converters:
 - Lab output depends on the coolant loop temperature. It climbs to 100% at 320 K, then drops to 0% at 354 K. The current efficiency is shown in the part's right-click menu.
 - Labs only produce heat while they are actually working, not while stalled (out of power, or nowhere to store the output).
+
+It also removes the stock heat modules that StationScience adds to the stock Mobile Processing Lab, returning its heat behaviour to stock.
